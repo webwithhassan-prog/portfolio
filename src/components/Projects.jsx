@@ -1,6 +1,7 @@
 import { ExternalLinkIcon } from './icons';
 import { eyebrow, sectionHeading, sectionSub, card } from './classNames';
 import Reveal from './Reveal';
+import SplitReveal from './SplitReveal';
 
 const projects = [
   {
@@ -31,13 +32,15 @@ export default function Projects() {
   return (
     <section id="projects" tabIndex={-1} className="py-24 outline-none sm:py-28">
       <div className="container-narrow">
-        <Reveal as="div">
-          <p className={eyebrow}>Projects</p>
-          <h2 className={sectionHeading}>Things I've built</h2>
-          <p className={sectionSub}>
-            Live, production websites I designed and developed end to end —
-            from database to deployment.
-          </p>
+        <Reveal as="p" className={eyebrow}>
+          Projects
+        </Reveal>
+        <SplitReveal as="h2" className={sectionHeading} delay={80}>
+          Things I've built
+        </SplitReveal>
+        <Reveal as="p" delay={220} className={sectionSub}>
+          Live, production websites I designed and developed end to end —
+          from database to deployment.
         </Reveal>
 
         <div className="flex flex-col gap-8">

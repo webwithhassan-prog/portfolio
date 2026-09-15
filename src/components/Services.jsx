@@ -1,6 +1,7 @@
 import { CodeIcon, PlugIcon, BriefcaseIcon, SupportIcon } from './icons';
 import { eyebrow, sectionHeading, sectionSub, card } from './classNames';
 import Reveal from './Reveal';
+import SplitReveal from './SplitReveal';
 
 const services = [
   {
@@ -33,12 +34,14 @@ export default function Services() {
   return (
     <section id="services" tabIndex={-1} className="py-24 outline-none sm:py-28">
       <div className="container-narrow">
-        <Reveal as="div">
-          <p className={eyebrow}>Services</p>
-          <h2 className={sectionHeading}>What I can build for you</h2>
-          <p className={sectionSub}>
-            Freelance and contract work, from a first prototype to a production-ready product.
-          </p>
+        <Reveal as="p" className={eyebrow}>
+          Services
+        </Reveal>
+        <SplitReveal as="h2" className={sectionHeading} delay={80}>
+          What I can build for you
+        </SplitReveal>
+        <Reveal as="p" delay={220} className={sectionSub}>
+          Freelance and contract work, from a first prototype to a production-ready product.
         </Reveal>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

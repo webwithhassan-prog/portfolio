@@ -1,5 +1,6 @@
 import { eyebrow, sectionHeading } from './classNames';
 import Reveal from './Reveal';
+import SplitReveal from './SplitReveal';
 
 const facts = [
   { label: 'Based in', value: 'Lahore, Pakistan' },
@@ -11,11 +12,15 @@ const facts = [
 export default function About() {
   return (
     <section id="about" tabIndex={-1} className="py-24 outline-none sm:py-28">
-      <Reveal as="div" className="container-narrow">
-        <p className={eyebrow}>About Me</p>
-        <h2 className={sectionHeading}>A bit about my journey</h2>
+      <div className="container-narrow">
+        <Reveal as="p" className={eyebrow}>
+          About Me
+        </Reveal>
+        <SplitReveal as="h2" className={sectionHeading} delay={80}>
+          A bit about my journey
+        </SplitReveal>
 
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <Reveal as="div" delay={220} className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <p className="text-[16px] leading-[1.8] text-text">
             I'm a Computer Science undergraduate (BSCS) based in Lahore,
             Pakistan, currently focused on full stack web development. I work
@@ -48,8 +53,8 @@ export default function About() {
               </div>
             ))}
           </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
     </section>
   );
 }

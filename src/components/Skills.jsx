@@ -1,5 +1,6 @@
 import { eyebrow, sectionHeading, sectionSub, card } from './classNames';
 import Reveal from './Reveal';
+import SplitReveal from './SplitReveal';
 
 const skillGroups = [
   {
@@ -33,13 +34,15 @@ export default function Skills() {
   return (
     <section id="skills" tabIndex={-1} className="py-24 outline-none sm:py-28">
       <div className="container-narrow">
-        <Reveal as="div">
-          <p className={eyebrow}>Skills</p>
-          <h2 className={sectionHeading}>Technologies I work with</h2>
-          <p className={sectionSub}>
-            A snapshot of the stack I use to design, build and ship full stack
-            web applications.
-          </p>
+        <Reveal as="p" className={eyebrow}>
+          Skills
+        </Reveal>
+        <SplitReveal as="h2" className={sectionHeading} delay={80}>
+          Technologies I work with
+        </SplitReveal>
+        <Reveal as="p" delay={220} className={sectionSub}>
+          A snapshot of the stack I use to design, build and ship full stack
+          web applications.
         </Reveal>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MailIcon, LinkedinIcon, MapPinIcon, CopyIcon, CheckIcon } from './icons';
 import { eyebrow, sectionHeading, sectionSub, btnPrimary } from './classNames';
 import Reveal from './Reveal';
+import SplitReveal from './SplitReveal';
 
 const CONTACT_EMAIL = 'webwithhassan@gmail.com';
 // Web3Forms access keys are meant to be used client-side (like a Formspree
@@ -73,13 +74,15 @@ export default function Contact() {
   return (
     <section id="contact" tabIndex={-1} className="py-24 outline-none sm:py-28">
       <div className="container-narrow max-w-[920px]">
-        <Reveal as="div">
-          <p className={eyebrow}>Contact</p>
-          <h2 className={sectionHeading}>Let's build something together</h2>
-          <p className={sectionSub}>
-            I'm open to freelance projects, internships and full stack roles.
-            Feel free to reach out — I usually reply within a day.
-          </p>
+        <Reveal as="p" className={eyebrow}>
+          Contact
+        </Reveal>
+        <SplitReveal as="h2" className={sectionHeading} delay={80}>
+          Let's build something together
+        </SplitReveal>
+        <Reveal as="p" delay={220} className={sectionSub}>
+          I'm open to freelance projects, internships and full stack roles.
+          Feel free to reach out — I usually reply within a day.
         </Reveal>
 
         <Reveal as="div" delay={100} className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
