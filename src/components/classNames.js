@@ -12,4 +12,4 @@ export const sectionHeading = 'mb-3 text-[28px] sm:text-[32px] lg:text-[38px] tr
 export const sectionSub = 'mb-14 max-w-[560px] text-[16px] leading-relaxed text-text-dim';
 
 export const card =
-  'rounded-xl border border-border bg-surface transition duration-150 hover:border-accent/50';
+  'rounded-xl border border-border bg-surface shadow-sm transition duration-150 hover:border-accent/50 hover:shadow-md';
