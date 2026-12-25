@@ -32,6 +32,7 @@ npm run lint
 ## Good to know
 
 - `pages.plugin.js` turns `src/site/render.jsx` into one HTML file per page. `robots.txt`, `sitemap.xml`, `llms.txt` and `404.html` are made there too, so they are not in `public/`.
+- `vercel.json` lets browsers keep everything in `/assets/` for a year. Their names change with their content, so nobody sees an old file.
 - The opening film plays on a first visit or a reload. With "reduce motion" on, nothing moves and all sets stand one under another.
 - Only the big lines (`motion/speak.js`) and the end of the page, which slides out from under the page above it, follow the scroll in both directions.
 - The fonts, Playfair and Instrument Sans, are served from the site itself. Both are free under the SIL Open Font License. `src/site/fonts/playfair.woff2` is cut down to the normal letter width: the giant words are measured with it, so another file or width needs new `em` numbers in `projects.js`.
