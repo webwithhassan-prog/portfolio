@@ -6,3 +6,6 @@ dist-ssr
 .DS_Store
 
 .vercel
+
+# Notes for the owner. This repository is public, so they stay on this computer.
+docs

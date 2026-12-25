@@ -1,0 +1,59 @@
+/* What answers when you point at it. One language for the whole site: things come
+   in from the left and leave to the right, and arrows fly the way they point.
+   A finger gets the same answer while it presses. */
+@property --old { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+@property --new { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+:root { --draw: 0.7s cubic-bezier(0.6, 0.05, 0, 1); --y: 100%; --line: 1px; }
+
+/* links that stand on their own: a line is drawn under them */
+.menu a, .small-menu a, .foot-page nav a, .foot-row a span, .job h3 a, .top:not([data-solid], [data-night]) .contact {
+  text-decoration: none;
+  background: linear-gradient(currentColor 0 0) 100% var(--y) / 0% var(--line) no-repeat; background-origin: content-box;
+  transition: background-size var(--draw);
+}
+.menu a, .top .contact { --y: calc(100% + 0.4em); --line: 2px; }
+.job h3 a { --y: 96%; }
+
+/* links inside a text always have their line: it leaves, and a new one is drawn */
+main section:not(.show, .one, .still) :is(p > a, dd > a, .proof a, nav a) {
+  text-decoration: none;
+  background: linear-gradient(currentColor 0 0) 0 100% / var(--old) 1px no-repeat, linear-gradient(currentColor 0 0) 100% 100% / var(--new) 1px no-repeat; background-origin: content-box;
+  transition: --old 0.5s cubic-bezier(0.6, 0.05, 0, 1) 0.25s, --new 0.45s cubic-bezier(0.6, 0.05, 0, 1);
+}
+
+/* buttons fill up from the left */
+.quiet, .top:is([data-solid], [data-night]) .contact { background-image: linear-gradient(var(--fill, var(--deep)) 0 0); background-position: 100% 0; background-size: 0% 100%; background-repeat: no-repeat; transition: background-size 0.45s cubic-bezier(0.6, 0.05, 0, 1), color 0.25s; }
+.top[data-solid] .contact { --fill: var(--blue); }
+.top[data-night] .contact { --fill: #c9d5f8; }
+
+/* a project's screen stands up out of its tray */
+.job-picture span { transition: translate 0.8s cubic-bezier(0.2, 0.75, 0.2, 1); }
+.pieces img { transition: translate 0.6s cubic-bezier(0.2, 0.75, 0.2, 1); }
+
+@media (hover: hover) {
+  .menu a:hover, .foot-page nav a:hover, .foot-row a:hover span, .job h3 a:hover, .job:has(.job-picture:hover) h3 a, .top:not([data-solid], [data-night]) .contact:hover { background-position: 0 var(--y); background-size: 100% var(--line); }
+  main section:not(.show, .one, .still) :is(p > a, dd > a, .proof a, nav a):hover { --old: 0%; --new: 100%; background-position: 100% 100%, 0 100%; transition-delay: 0s, 0.25s; }
+  .quiet:hover, .top:is([data-solid], [data-night]) .contact:hover { background-position: 0 0; background-size: 100% 100%; }
+  .quiet:hover { color: #fff; }
+  .job:has(:is(.job-picture, h3 a):hover) .job-window { translate: 0 -7%; }
+  .job:has(:is(.job-picture, h3 a):hover) .job-phone { translate: 0 -5%; }
+  .pieces li:hover img { translate: 0 -0.75rem; }
+  .key:hover path, .arrow:not([aria-disabled]):hover path, .foot-row a:hover path { animation: fly 0.5s cubic-bezier(0.5, 0, 0.1, 1); }
+}
+:is(.menu, .small-menu, .foot-page nav, .job h3) a:is(:active, :focus-visible), .foot-row a:is(:active, :focus-visible) span { background-position: 0 var(--y); background-size: 100% var(--line); }
+.quiet:active { background-position: 0 0; background-size: 100% 100%; color: #fff; }
+.job-picture:active span { translate: 0 -7%; }
+.key:is(:active, :focus-visible) path, .foot-row a:is(:active, :focus-visible) path { animation: fly 0.5s cubic-bezier(0.5, 0, 0.1, 1); }
+
+/* an arrow leaves the way it points and comes back from the other side */
+.key path, .arrow.back path { --out: -26px 0; --in: 26px 0; }
+.arrow.on path { --out: 26px 0; --in: -26px 0; }
+.arrow.down path { --out: 0 26px; --in: 0 -26px; }
+.foot-row path { --out: 0 -26px; --in: 0 26px; }
+@keyframes fly { 49.9% { translate: var(--out); } 50% { translate: var(--in); } }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(a, .quiet, .contact, .foot-row span, .job-picture span, .pieces img) { transition: none !important; }
+  .job .job-picture span, .pieces li img { translate: none !important; }
+  .key path, .arrow path, .foot-row path { animation: none !important; }
+}
