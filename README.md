@@ -38,4 +38,3 @@ npm run lint
 - The fonts, Playfair and Instrument Sans, are served from the site itself. Both are free under the SIL Open Font License. `src/site/fonts/playfair.woff2` is cut down to the normal letter width: the giant words are measured with it, so another file or width needs new `em` numbers in `projects.js`.
 - Widths: under 700 px is the phone layout, 700 to 860 px the tablet, both at the end of `page.css`. On a phone the main cards lie on each other like a deck, and the screen in “What you can ask for” follows the line being read.
 - The room and its sunlight were drawn by a script; there are no AI-made pictures. All project pictures are taken from the real sites.
-- `src/App.jsx`, `src/index.css` and `src/components/` belong to the earlier site and are not used any more.
