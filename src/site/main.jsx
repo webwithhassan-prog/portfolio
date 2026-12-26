@@ -6,8 +6,10 @@ import './set.css';
 import './page.css';
 import './point.css';
 import Site from './Site.jsx';
+import { keepTyped } from './draft';
 
 const root = document.getElementById('root');
+keepTyped(root.querySelector('.paper'));
 hydrateRoot(root, <Site page={root.dataset.page} />);
 inject();
 injectSpeedInsights();

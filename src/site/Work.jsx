@@ -35,7 +35,7 @@ export default function Work() {
   return (
     <section className="work" id="work" ref={root} aria-labelledby="work-title">
       <div className="head">
-        <h2 id="work-title">All eight projects</h2>
+        <h2 id="work-title">Projects</h2>
         <p className="lead">From a restaurant’s kitchen to a shop for handmade soap, and what people can do in each one.</p>
       </div>
       <div className="jobs">

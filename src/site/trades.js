@@ -43,7 +43,7 @@ export const trades = [
     wall: ['MEMBERS'], em: [4.25, 4.25],
     title: 'Membership websites for gyms and coaches',
     description: 'Plans, live Zoom classes, online payment and a member area: membership websites for gyms and fitness coaches, built by Creative Sites in Lahore.',
-    text: 'We built two sites where people pick a plan, pay online and train from home: Fitness Zone and Fat To Fit With Z.',
+    text: 'We built sites where people pick a plan, pay online and train from home: Fitness Zone and Fat To Fit With Z.',
     can: [
       ['Plans', ['Programs with a choice of length', 'A goal picker that finds the right one', 'Coupon codes', 'Prices by country, or a currency switch']],
       ['Classes', ['Live classes on Zoom', 'Recorded workouts', 'A timetable in the visitor’s own time zone']],

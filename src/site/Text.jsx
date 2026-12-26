@@ -8,7 +8,7 @@ export function HeroText({ onNext }) {
     <>
       <div className="say">
         <h1>Creative Sites builds websites and web apps, front to back.</h1>
-        <p>Seven are live and one is on its way. Pick a card, or <a href="#projects" onClick={onNext}>scroll through five of them</a>.</p>
+        <p>Pick a card to look inside, or <a href="#projects" onClick={onNext}>scroll through the projects</a>.</p>
       </div>
       <Key href="/#contact">Start a project</Key>
     </>

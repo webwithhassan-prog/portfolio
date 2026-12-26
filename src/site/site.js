@@ -5,7 +5,7 @@ export const site = {
   url: 'https://hassanarslan.dev',
   place: 'Lahore, Pakistan',
   title: 'Creative Sites | Websites and web apps from Lahore, Pakistan',
-  description: 'Creative Sites builds websites and web apps, front to back. See eight projects: restaurant ordering, Hajj packages, memberships, calculators and more.',
+  description: 'Creative Sites builds websites and web apps, front to back. See our projects: restaurant ordering, Hajj packages, memberships, calculators and more.',
   // Not shown until there is an address with the business name in it.
   email: null, // for example 'hello@the-new-domain.com'
   whatsapp: null, // digits only, with the country code

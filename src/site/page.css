@@ -124,6 +124,8 @@ main section:is(.skills, .questions) { padding-top: 0; }
 .like { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; padding: 0.625rem 0.625rem 0.625rem 1rem; border-radius: 0.6rem; background: #e4eafa; }
 .like button { flex: none; padding: 0.625rem 0.75rem; border: 0; background: none; color: var(--deep); font: 500 1rem/1.2 var(--sans); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
 .answer { min-height: 1.5rem; margin-top: 1rem; font-weight: 500; }
+.landed:not(:target) { display: none; }
+.landed { scroll-margin-top: 60vh; }
 .where { color: var(--body); font-size: 1rem; }
 
 /* the end: it comes out from under the page above it */

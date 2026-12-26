@@ -43,7 +43,7 @@ export default function Foot() {
                 const point = () => sign.current?.show(i + 1);
                 return <li key={p.id}><a href={pageOf(p.id)} onPointerEnter={point} onFocus={point}>{p.menu || p.name}</a></li>;
               })}
-              <li><a href="/#work" onPointerEnter={back}>All eight projects</a></li>
+              <li><a href="/#work" onPointerEnter={back}>All projects</a></li>
             </ul>
           </div>
           <div><h2>Home page</h2><ul>{sections.map(([to, name]) => <li key={to}><a href={to}>{name}</a></li>)}</ul></div>

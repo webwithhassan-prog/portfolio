@@ -62,7 +62,7 @@ export function headOf(page) {
     `<meta property="og:image" content="${full(home ? '/og-image.jpg' : `/share/${page}.jpg`)}" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
-    `<meta property="og:image:alt" content="${safe(home ? 'A sunlit blue room with a screen and cut-out pieces of eight websites, and the words Creative Sites on the wall' : `A sunlit blue room with ${(trade ? projects.find((p) => p.id === trade.from) : project).name} on a screen and pieces of the site around it`)}" />`,
+    `<meta property="og:image:alt" content="${safe(home ? 'A sunlit blue room with a screen and cut-out pieces of websites, and the words Creative Sites on the wall' : `A sunlit blue room with ${(trade ? projects.find((p) => p.id === trade.from) : project).name} on a screen and pieces of the site around it`)}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     data(graph),
     ahead,
