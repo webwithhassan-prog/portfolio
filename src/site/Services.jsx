@@ -4,7 +4,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects } from './projects';
 import { services } from './details';
-import { pageOf } from './site';
+import { pageOf, tradeOf } from './site';
+import { ask } from './ask';
+import { trades } from './trades';
 import { useStill } from './still';
 import { wipe } from './motion/wipe';
 import { Shot } from './Monitor.jsx';
@@ -39,7 +41,10 @@ export default function Services() {
             <li key={name} data-offer data-now={i === now || undefined} onPointerEnter={() => setNow(i)} onFocus={() => setNow(i)} onPointerDown={() => setNow(i)}>
               <h3>{name}</h3>
               <p>{text}</p>
-              {proof.length > 0 && <p className="proof">See it in {proof.map((id, n) => <span key={id}>{n > 0 && ' and '}<a href={pageOf(id)}>{nameOf(id)}</a></span>)}</p>}
+              <p className="proof">
+                {proof.length > 0 && <span>See it in {proof.map((id, n) => <span key={id}>{n > 0 && ' and '}<a href={pageOf(id)}>{nameOf(id)}</a></span>)}</span>}
+                <a className="ask" href="#contact" onClick={() => ask(name)}>Ask for this<span className="hidden">: {name}</span></a>
+              </p>
             </li>
           ))}
         </ul>
@@ -53,6 +58,10 @@ export default function Services() {
           </div></div>
           <div className="neck" /><div className="foot" />
         </div>
+      </div>
+      <div className="trades">
+        <h3>Made for your trade</h3>
+        <ul>{trades.map((t) => <li key={t.id}><a href={tradeOf(t.id)}>{t.name}</a></li>)}</ul>
       </div>
     </section>
   );

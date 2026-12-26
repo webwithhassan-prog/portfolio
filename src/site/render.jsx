@@ -4,11 +4,13 @@ import { renderToString } from 'react-dom/server';
 import Site from './Site.jsx';
 import { files, headOf } from './head';
 import { projects } from './projects';
-import { pageOf } from './site';
+import { trades } from './trades';
+import { pageOf, tradeOf } from './site';
 
 export const pages = Object.fromEntries([
   ['home', '/'],
   ...projects.map((p) => [p.id, pageOf(p.id)]),
+  ...trades.map((t) => [t.id, tradeOf(t.id)]),
   ['404', '/404.html'],
 ]);
 

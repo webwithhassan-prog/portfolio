@@ -48,7 +48,7 @@ export function makeShow(root, { onOpen }) {
       gsap.set(screens[at('dinesync')], { zIndex: 1 });
       root.dataset.film = '';
       await Promise.race([
-        Promise.all([document.fonts.ready, ...screens.map((s) => s.firstElementChild.decode().catch(() => {}))]),
+        Promise.all([document.fonts.ready, ...screens.map((s) => s.querySelector('img')?.decode().catch(() => {}))]),
         new Promise((done) => setTimeout(done, 1500)),
       ]);
       if (!root.isConnected) return;

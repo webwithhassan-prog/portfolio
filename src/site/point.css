@@ -15,7 +15,7 @@
 .job h3 a { --y: 96%; }
 
 /* links inside a text always have their line: it leaves, and a new one is drawn */
-main section:not(.show, .one, .still) :is(p > a, dd > a, .proof a, nav a) {
+main section:not(.show, .one, .still) :is(p > a, dd > a, .proof a, nav a:not(.job-picture)) {
   text-decoration: none;
   background: linear-gradient(currentColor 0 0) 0 100% / var(--old) 1px no-repeat, linear-gradient(currentColor 0 0) 100% 100% / var(--new) 1px no-repeat; background-origin: content-box;
   transition: --old 0.5s cubic-bezier(0.6, 0.05, 0, 1) 0.25s, --new 0.45s cubic-bezier(0.6, 0.05, 0, 1);
@@ -32,7 +32,7 @@ main section:not(.show, .one, .still) :is(p > a, dd > a, .proof a, nav a) {
 
 @media (hover: hover) {
   .menu a:hover, .foot-page nav a:hover, .foot-row a:hover span, .job h3 a:hover, .job:has(.job-picture:hover) h3 a, .top:not([data-solid], [data-night]) .contact:hover { background-position: 0 var(--y); background-size: 100% var(--line); }
-  main section:not(.show, .one, .still) :is(p > a, dd > a, .proof a, nav a):hover { --old: 0%; --new: 100%; background-position: 100% 100%, 0 100%; transition-delay: 0s, 0.25s; }
+  main section:not(.show, .one, .still) :is(p > a, dd > a, .proof a, nav a:not(.job-picture)):hover { --old: 0%; --new: 100%; background-position: 100% 100%, 0 100%; transition-delay: 0s, 0.25s; }
   .quiet:hover, .top:is([data-solid], [data-night]) .contact:hover { background-position: 0 0; background-size: 100% 100%; }
   .quiet:hover { color: #fff; }
   .job:has(:is(.job-picture, h3 a):hover) .job-window { translate: 0 -7%; }

@@ -49,7 +49,7 @@ export default function Foot() {
           <div><h2>Home page</h2><ul>{sections.map(([to, name]) => <li key={to}><a href={to}>{name}</a></li>)}</ul></div>
         </nav>
         <div className="foot-row">
-          <p>© 2026 {site.name}, {site.place}</p>
+          <p>© {site.name}, {site.place}</p>
           <a href="#top" onClick={up}>
             <span>Back to top</span>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5" /></svg>

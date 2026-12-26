@@ -1,8 +1,7 @@
 // The words at the bottom of the set: who, what, and one main button.
 import Key from './Key.jsx';
-import { pageOf } from './site';
+import { contactFor, pageOf } from './site';
 
-export const CONTACT = '/#contact';
 
 export function HeroText({ onNext }) {
   return (
@@ -11,7 +10,7 @@ export function HeroText({ onNext }) {
         <h1>Creative Sites builds websites and web apps, front to back.</h1>
         <p>Seven are live and one is on its way. Pick a card, or <a href="#projects" onClick={onNext}>scroll through five of them</a>.</p>
       </div>
-      <Key href={CONTACT}>Start a project</Key>
+      <Key href="/#contact">Start a project</Key>
     </>
   );
 }
@@ -34,14 +33,15 @@ export function ProjectText({ project }) {
 }
 
 // On the project’s own page: the page title, and the way out to the real thing.
-export function PageText({ project, title }) {
+export function PageText({ project, title, kind }) {
+  const text = project.text.replace(`${kind}. `, ''); // the title has said it already
   return (
     <>
       <div className="say">
         <h1>{title}</h1>
-        <p>{project.text}</p>
+        <p>{text}</p>
       </div>
-      {project.url ? <Key href={project.url} away>{openName(project)}</Key> : <Key href={CONTACT}>Start a project</Key>}
+      {project.url ? <Key href={project.url} away>{openName(project)}</Key> : <Key href={contactFor(project.id)}>Start a project</Key>}
     </>
   );
 }

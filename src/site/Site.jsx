@@ -1,4 +1,4 @@
-// Which page is this? The home page, one project, or a page that is not there.
+// Which page is this? The home page, one project, one trade, or a page that is not there.
 import { projects } from './projects';
 import Show from './Show.jsx';
 import Quotes from './Quotes.jsx';
@@ -9,6 +9,8 @@ import About from './About.jsx';
 import Contact from './Contact.jsx';
 import Foot from './Foot.jsx';
 import Project from './Project.jsx';
+import Trade from './Trade.jsx';
+import { trades } from './trades';
 import Top from './Top.jsx';
 import Key from './Key.jsx';
 
@@ -48,5 +50,6 @@ function Missing() {
 
 export default function Site({ page }) {
   if (page === 'home') return <Home />;
+  if (trades.some((t) => t.id === page)) return <Trade id={page} />;
   return projects.some((p) => p.id === page) ? <Project id={page} /> : <Missing />;
 }

@@ -14,3 +14,6 @@ export const site = {
 };
 
 export const pageOf = (id) => `/work/${id}/`;
+// The form then knows which project or trade the message is about.
+export const contactFor = (id) => `/?like=${id}#contact`;
+export const tradeOf = (id) => `/for/${id}/`;

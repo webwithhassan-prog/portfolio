@@ -5,7 +5,6 @@ import react from '@vitejs/plugin-react';
 import { createServer } from 'vite';
 
 const RENDER = '/src/site/render.jsx';
-const today = () => new Date().toISOString().slice(0, 10);
 const fill = (frame, { page, head, body }) => frame
   .replace('<!--head-->', () => head)
   .replace('data-page=""', () => `data-page="${page}"`)
@@ -26,7 +25,7 @@ export default function pages() {
           const wanted = path === '/' || isPage || path === '/404.html' || /^\/(robots|llms)\.txt$|^\/sitemap\.xml$/.test(path);
           if (!wanted) { next(); return; }
           const { files, pages: all, render } = await server.ssrLoadModule(RENDER);
-          const file = files(today())[path.slice(1)];
+          const file = files()[path.slice(1)];
           if (file) { res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end(file); return; }
           const page = Object.keys(all).find((id) => all[id] === path || all[id] === `${path}/`) ?? '404';
           const frame = await readFile(`${root}/index.html`, 'utf8');
@@ -58,7 +57,7 @@ export default function pages() {
             if (page === 'home') bundle['index.html'].source = source;
             else this.emitFile({ type: 'asset', fileName: path.endsWith('/') ? `${path.slice(1)}index.html` : path.slice(1), source });
           }
-          for (const [fileName, source] of Object.entries(files(today()))) this.emitFile({ type: 'asset', fileName, source });
+          for (const [fileName, source] of Object.entries(files())) this.emitFile({ type: 'asset', fileName, source });
         } finally { await server.close(); }
       },
     },

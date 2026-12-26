@@ -8,7 +8,7 @@
 // wall: the giant word, one entry per line on phones. On wide windows the lines
 // join into one. em: how wide that is, as a multiple of the font size: joined, and the widest line.
 // `short` shows only the first, `space` puts a gap between them.
-// `phone` is the same site on a phone, for the big cards in the list.
+// `phone` is the same site on a phone, for the list and the project's own page.
 // No `url` = the site is not public yet, so it gets no link and no address.
 import sizes from './assets/sizes.json';
 
@@ -19,6 +19,8 @@ const part = (picture, name, turn, wide, tall) => {
   const [width, height, round] = sizes[picture];
   return { picture, name, turn, wide, tall, src: file(picture), width, height, round };
 };
+// A picture for the list on a project page that does not stand in its set.
+export const extra = (picture) => part(picture);
 
 export const projects = [
   {
@@ -114,6 +116,7 @@ export const projects = [
     domain: 'dinesyncapp.store',
     screen: file('screen-ds'),
     small: file('screen-ds-small'),
+    phone: file('phone-ds'),
     sun: '#c9f5b4',
     parts: [
       part('ds-phone', 'Guest menu', -4, [10, 62, 14], [17, 79, 25]),
@@ -135,6 +138,7 @@ export const projects = [
     domain: 'rgtravels.pk',
     screen: file('screen-rg'),
     small: file('screen-rg-small'),
+    phone: file('phone-rg'),
     sun: '#ffec8f',
     parts: [
       part('rg-gold', 'Gold package', -4, [10.5, 62, 14.5], [17, 79, 27]),
@@ -154,6 +158,7 @@ export const projects = [
     domain: 'calcvera.net',
     screen: file('screen-cv'),
     small: file('screen-cv-small'),
+    phone: file('phone-cv'),
     sun: '#a9f2e4',
     parts: [
       part('cv-form', 'Household form', -4, [10, 62, 13.5], [17, 79, 25]),
@@ -175,6 +180,7 @@ export const projects = [
     domain: 'fattofitwithz.com',
     screen: file('screen-ftf'),
     small: file('screen-ftf-small'),
+    phone: file('phone-ftf'),
     sun: '#ffb5df',
     parts: [
       part('ftf-kickstart', 'Program card', -4, [10, 62, 12], [15, 78, 21]),

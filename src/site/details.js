@@ -12,7 +12,7 @@ export const details = {
       ['ds-ticket', 'Kitchen ticket', 'The order reaches the kitchen with the table, the dishes and a timer. The cook presses “Start cooking”, and later “Ready”.'],
       ['ds-toast', 'Ready notice', 'When the food is done, a notice says which table it is for.'],
       ['ds-floor', 'Table map', 'Waiters see every table on one screen.'],
-      [null, 'The bill', 'The cashier closes one bill for the table, with tax and service charge, and can print it on an 80 mm receipt printer.'],
+      ['ds-bill', 'The bill', 'The cashier closes one bill for the table, with tax and service charge, and can print it on an 80 mm receipt printer.'],
       [null, 'For the owner', 'Setup, insights, backups, and several branches in one place.'],
     ],
   },
@@ -64,7 +64,7 @@ export const details = {
     kind: 'Hajj and Umrah travel agency',
     title: 'RG Tour & Travels: a Hajj and Umrah agency site',
     description: 'A Hajj and Umrah agency site where pilgrims compare Hajj packages by maktab, number of days and price in rupees, then book or write on WhatsApp.',
-    points: ['Five Hajj 2027 packages side by side', 'Maktab A and B options', 'Starting prices in rupees', '“All booked” labels', 'Book Now and WhatsApp buttons', 'Blog, reviews and question pages'],
+    points: ['Five Hajj packages side by side', 'Maktab A and B options', 'Starting prices in rupees', '“All booked” labels', 'Book Now and WhatsApp buttons', 'Blog, reviews and question pages'],
     built: ['React', 'Node.js', 'Express', 'MongoDB'],
     inside: [
       ['rg-gold', 'Package cards', 'Silver, Comfort, Gold, Platinum and Premium stand side by side, each with a starting price in rupees.'],
@@ -131,7 +131,6 @@ export const tools = [
   ['Astro', ['calcvera', 'kairo']],
 ];
 export const alsoUsed = ['JavaScript', 'HTML', 'CSS', 'PHP', 'MySQL', 'REST APIs', 'C++', 'Git and GitHub', 'Vite', 'Postman', 'VS Code'];
-export const learning = ['Python', 'Django', 'Django REST Framework'];
 
 // name, what you get, projects that show it, the picture beside the list (null = yours)
 export const services = [
@@ -146,5 +145,7 @@ export const questions = [
   ['Can my customers pay online?', 'Yes. Fitness Zone takes cards through Stripe, and also bank transfer, JazzCash and Easypaisa, which its team checks by hand.'],
   ['Can a site be in Urdu and English?', 'Yes. The guest menu in DineSync comes in English and Urdu, and Kairo speaks both.'],
   ['Can prices change for visitors from other countries?', 'Yes. Fat To Fit With Z shows prices by country, and Fitness Zone has a currency switch.'],
+  ['Do you work with businesses outside Pakistan?', 'Yes. We work online, so it does not matter where you are. CalcVera, for example, is made for people in the United States.'],
+  ['What does it cost?', 'It depends on what the site has to do, so there is no price list here. Tell us what you need and ask for a price.'],
   ['How long until I hear back?', 'Usually less than a day.'],
 ];

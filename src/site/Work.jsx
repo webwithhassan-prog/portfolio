@@ -9,7 +9,7 @@ import { useStill } from './still';
 import { uncover } from './motion/uncover';
 import { Shot } from './Monitor.jsx';
 
-function Picture({ project, sizes }) {
+export function Picture({ project, sizes }) {
   return (
     <a className="job-picture" href={pageOf(project.id)} tabIndex={-1} aria-hidden="true">
       <span className="job-window" data-blind><Shot project={project} sizes={sizes} lazy /></span>
